@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiaPredict - Premium Diabetes Risk Assessment</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements for Visual Richness -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <span class="logo-text">Dia<span class="highlight">Predict</span></span>
+            </div>
+            <div class="subtitle">AI-Powered Clinical Diabetes Prediction & Risk Analysis</div>
+        </header>
+
+        <!-- Main Card Section -->
+        <main class="main-content">
+            <!-- Front Card: Prediction Form -->
+            <div class="glass-card" id="form-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-notes-medical header-icon"></i>Patient Metrics</h2>
+                    <p>Enter the patient's clinical measurements below for diagnostic analysis.</p>
+                </div>
+
+                <form id="prediction-form" class="prediction-form">
+                    <div class="form-grid">
+                        <!-- Pregnancies -->
+                        <div class="input-group">
+                            <label for="Pregnancies">
+                                <span>Pregnancies</span>
+                                <span class="info-tooltip" data-tooltip="Number of times pregnant (0 for males/never pregnant)"><i class="fa-solid fa-circle-info"></i></span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-baby input-icon"></i>
+                                <input type="number" id="Pregnancies" name="Pregnancies" min="0" max="20" placeholder="0" required>
+                            </div>
+                        </div>
+
+                        <!-- Glucose -->
+                        <div class="input-group">
+                            <label for="Glucose">
+                                <span>Glucose (mg/dL)</span>
+                                <span class="info-tooltip" data-tooltip="Plasma glucose concentration a 2 hours in an oral glucose tolerance test"><i class="fa-solid fa-droplet"></i></span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-gauge-simple-high input-icon"></i>
+                                <input type="number" id="Glucose" name="Glucose" min="0" max="300" step="0.1" placeholder="120" required>
+                            </div>
+                        </div>
+
+                        <!-- Blood Pressure -->
+                        <div class="input-group">
+                            <label for="BloodPressure">
+                                <span>Blood Pressure (mmHg)</span>
+                                <span class="info-tooltip" data-tooltip="Diastolic blood pressure (typical range: 60-120)"><i class="fa-solid fa-heart"></i></span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-stethoscope input-icon"></i>
+                                <input type="number" id="BloodPressure" name="BloodPressure" min="0" max="200" step="0.1" placeholder="80" required>
+                            </div>
+                        </div>
+
+                        <!-- Skin Thickness -->
+                        <div class="input-group">
+                            <label for="SkinThickness">
+                                <span>Skin Thickness (mm)</span>
+                                <span class="info-tooltip" data-tooltip="Triceps skin fold thickness (normal ranges from 10 to 50 mm)"><i class="fa-solid fa-ruler-horizontal"></i></span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-arrows-left-right input-icon"></i>
+                                <input type="number" id="SkinThickness" name="SkinThickness" min="0" max="100" step="0.1" placeholder="20" required>
+                            </div>
+                        </div>
+
+                        <!-- Insulin -->
+                        <div class="input-group">
+                            <label for="Insulin">
+                                <span>Insulin (mu U/ml)</span>
+                                <span class="info-tooltip" data-tooltip="2-Hour serum insulin level (normal fasting: < 25)"><i class="fa-solid fa-syringe"></i></span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-vial input-icon"></i>
+                                <input type="number" id="Insulin" name="Insulin" min="0" max="1000" step="0.1" placeholder="80" required>
+                            </div>
+                        </div>
+
+                        <!-- BMI -->
+                        <div class="input-group">
+                            <label for="BMI">
+                                <span>BMI (kg/m²)</span>
+                                <span class="info-tooltip" data-tooltip="Body Mass Index (Weight in kg / Height in m²)"><i class="fa-solid fa-weight-scale"></i></span>
+                            </label>
+                            <div class="input-wrapper bmi-wrapper">
+                                <i class="fa-solid fa-calculator input-icon"></i>
+                                <input type="number" id="BMI" name="BMI" min="0" max="70" step="0.1" placeholder="22.5" required>
+                                <button type="button" class="btn-calc-bmi" id="open-bmi-modal" title="Calculate BMI">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Calc
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Diabetes Pedigree Function -->
+                        <div class="input-group">
+                            <label for="DiabetesPedigreeFunction">
+                                <span>Pedigree Function</span>
+                                <span class="info-tooltip" data-tooltip="Diabetes pedigree function (genetic score based on family history, e.g., 0.08 - 2.5)"><i class="fa-solid fa-dna"></i></span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-network-wired input-icon"></i>
+                                <input type="number" id="DiabetesPedigreeFunction" name="DiabetesPedigreeFunction" min="0.001" max="3.0" step="0.001" placeholder="0.47" required>
+                            </div>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="input-group">
+                            <label for="Age">
+                                <span>Age (Years)</span>
+                                <span class="info-tooltip" data-tooltip="Patient's age in years"><i class="fa-solid fa-calendar-days"></i></span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user input-icon"></i>
+                                <input type="number" id="Age" name="Age" min="1" max="120" placeholder="30" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submit-btn">
+                        <span>Analyze Risk Profile</span>
+                        <i class="fa-solid fa-circle-notch fa-spin btn-spinner" style="display: none;"></i>
+                        <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Back Card: Prediction Results (Hidden initially) -->
+            <div class="glass-card hidden" id="results-card">
+                <div class="card-header results-header">
+                    <button class="btn-back" id="back-to-form">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Assessment
+                    </button>
+                    <h2><i class="fa-solid fa-chart-pie header-icon"></i>Analysis Report</h2>
+                </div>
+
+                <div class="results-layout">
+                    <!-- Gauge and Core Prediction -->
+                    <div class="results-visual">
+                        <div class="gauge-container">
+                            <svg class="gauge" viewBox="0 0 200 200">
+                                <circle class="gauge-bg" cx="100" cy="100" r="85"></circle>
+                                <circle class="gauge-fill" id="probability-gauge-fill" cx="100" cy="100" r="85" stroke-dasharray="534" stroke-dashoffset="534"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="gauge-percentage" id="probability-val">0%</span>
+                                <span class="gauge-label">Probability</span>
+                            </div>
+                        </div>
+
+                        <div class="prediction-status-box" id="status-box">
+                            <div class="status-badge" id="prediction-badge">Evaluating...</div>
+                            <p class="status-desc" id="prediction-desc"></p>
+                        </div>
+                    </div>
+
+                    <!-- Risk Breakdown & Recommendations -->
+                    <div class="results-details">
+                        <h3>Key Contributing Factors</h3>
+                        <div class="factors-grid" id="factors-grid">
+                            <!-- Populated via Javascript -->
+                        </div>
+
+                        <h3>Recommendations</h3>
+                        <div class="recommendations-container" id="recommendations-box">
+                            <!-- Populated via Javascript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p><i class="fa-solid fa-shield-halved"></i> Privacy Secured. All data processed locally and securely.</p>
+        </footer>
+    </div>
+
+    <!-- BMI Calculator Modal -->
+    <div class="modal-overlay" id="bmi-modal">
+        <div class="glass-card modal-content">
+            <button class="modal-close" id="close-bmi-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calculator"></i> BMI Assistant</h3>
+                <p>Enter details to calculate Body Mass Index (BMI).</p>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="bmi-weight">Weight (kg)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-weight-scale input-icon"></i>
+                        <input type="number" id="bmi-weight" placeholder="e.g. 70" min="20" max="300">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="bmi-height">Height (cm)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-ruler-vertical input-icon"></i>
+                        <input type="number" id="bmi-height" placeholder="e.g. 175" min="50" max="250">
+                    </div>
+                </div>
+                <div class="bmi-result-preview" id="bmi-preview" style="display: none;">
+                    Calculated BMI: <strong id="bmi-calc-val">0.0</strong> (<span id="bmi-calc-class">Normal</span>)
+                </div>
+                <button type="button" class="btn-primary" id="apply-bmi">Apply BMI to Form</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
